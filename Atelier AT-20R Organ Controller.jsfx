@@ -1,0 +1,346 @@
+desc: Roland Atelier AT-20R Organ Controller
+author: HarleyGaniere
+version: 1.0.0
+about:
+  # Roland Atelier AT-20R Organ Controller
+  Controls the AT-20R's own keyboard parts from REAPER: the rotary (Leslie)
+  effect, organ reverb, arranger settings, and the voice, volume and sustain
+  of the Upper, Lower, Pedal Bass, Solo and Manual Drum parts.
+  The rotary speed can follow a footswitch or another controller.
+  Set the organ's MIDI IN Mode to Mode 2 (it only accepts these messages
+  there). Use one instance for the organ settings, and one more per keyboard
+  part you want to set. Incoming MIDI is passed through, except the
+  controller chosen to switch the rotary speed.
+  Based on the AT-20R/30R MIDI Implementation (Feb. 1, 1999, v1.01).
+tags: MIDI, controller, Roland, Atelier, AT-20R, organ, rotary, Leslie
+
+// ---------------------------------------------------------------- Rotary (Leslie)
+slider1:0<0,2,1{Don't Send,Off,On}>Rotary: Effect
+slider2:0<0,2,1{Don't Send,Slow,Fast}>Rotary: Speed
+slider3:0<0,7,1{Off,CC1 Modulation Wheel,CC4 Foot Controller,CC64 Sustain Pedal,CC67 Soft Pedal,CC68 Legato Footswitch,CC80 General Purpose 5,CC81 General Purpose 6}>Rotary: Speed Switch Input
+slider4:0<0,1,1{Toggle on each press,Fast while held}>Rotary: Switch Action
+
+// ---------------------------------------------------------------- Organ reverb
+slider5:0<0,8,1{Don't Send,Room 1,Room 2,Room 3,Hall 1,Hall 2,Plate,Delay,Panning Delay}>Organ: Reverb Type
+slider6:64<0,127,1>Organ: Reverb Level (sent with type)
+
+// ---------------------------------------------------------------- Arranger
+slider7:0<0,2,1{Don't Send,Off,On}>Arranger: Chord Intelligence
+slider8:0<0,2,1{Don't Send,Off,On}>Arranger: Chord Hold
+slider9:0<0,2,1{Don't Send,Off,On}>Arranger: Leading Bass
+slider10:0<0,1,1{Don't Send,Send}>Arranger: Accompaniment Mix
+slider11:100<0,127,1>Arranger: Accomp Volume
+slider12:64<0,127,1>Arranger: Accomp Reverb
+slider13:100<0,127,1>Arranger: Rhythm Volume
+slider14:64<0,127,1>Arranger: Rhythm Reverb
+slider15:100<0,127,1>Arranger: Bass Volume
+slider16:64<0,127,1>Arranger: Bass Reverb
+
+// ---------------------------------------------------------------- Keyboard part
+slider17:0<0,7,1{None,Upper Organ,Upper Orchestral,Lower Organ,Lower Orchestral,Pedal Bass,Solo,Manual Drums}>Part: Target
+slider18:0<0,1,1{Play,Mute}>Part: Mute
+slider19:0<0,107,1{A11 Full Organ1,A12 Full Organ2,A13 Full Organ3,A14 Full Organ4,A15 Full Organ5,A16 Full Organ6,B11 Jazz Organ1,B12 Jazz Organ2,B13 Jazz Organ3,B14 Jazz Organ4,B15 Jazz Organ5,B16 Jazz Organ6,B21 Rock Organ1,B22 Rock Organ2,C11 Lower Organ1,C12 Lower Organ2,C13 Lower Organ3,C14 Lower Organ4,C15 Lower Organ5,C16 Lower Organ6,D11 Pipe Organ1,D12 Pipe Organ2,D13 Pipe Organ3,D14 Pipe Organ4,D15 Pipe Organ5,D16 Pipe Organ6,D17 Pipe Organ7,D21 Diapason 8ft,E11 Theater Or.1,E12 Theater Or.2,E13 Theater Or.3,E14 Theater Or.4,E15 Theater Or.5,E16 Theater Or.6,F11 Synth. Org.1,F12 Synth. Org.2,G11 Strings1,G12 Strings2,H11 Slow Str.1,H21 Synth. Str.1,H22 Synth. Str.2,H31 Synth. Pad1,H32 Synth. Pad2,I11 Violin,I12 Viola,I13 Cello,I14 Pizzicato,J11 Jazz Scat,J12 Pop Voice,J13 Jazz Doo,J14 Jazz Doot,J15 Jazz Dat,J16 Jazz Bap,J17 JazzDowfall,J21 Choir,K11 Grand Piano,K21 Honky-tonk,K31 E.Piano1,K32 E.Piano2,K41 Harpsichord,K42 Clavi.,L11 Accordion,L21 Harmonica,M11 Nylon-str.Gt,M21 Steel-str.Gt,M31 Jazz Guitar,M41 Overdrive Gt,N11 Hawaiian Gt.,N12 Banjo,N21 Harp,N31 Sitar,O11 Vibraphone,O12 Glockenspiel,O13 Celesta,O21 Marimba,O22 Xylophone,O31 Tubular-bell,O41 Steel Drums,P11 Tp. Section,P21 Fr.Horn Sect,P31 Sax.Section,P41 Synth. Brass,Q11 Trumpet,Q21 Mute Trumpet,Q31 Trombone,Q41 Flugel Horn,Q51 Soprano Sax,Q61 Alto Sax,Q71 Tenor Sax,R11 Flute,R22 Pan Flute,R31 Oboe,R32 Bassoon,R41 Clarinet,R51 Shakuhachi,S11 Synth. Lead1,S12 Synth. Lead2,T11 Organ Bass1,T12 Organ Bass2,T21 Pipe Org. Bs,T31 String Bass,T32 Bass+Cymbal,T41 Contrabass1,T51 E.Bass1,T52 E.Bass2,T61 Tuba,T71 Synth. Bass1,T81 Voice Thum}>Part: Voice
+slider20:0<0,10,1{Standard,Room,Power,Electronic,TR-808,Jazz,Brush,Orchestra,Sound Effect,Dance,Brush 2}>Part: Drum Set (Manual Drums)
+slider21:100<0,127,1>Part: Volume
+slider22:64<0,127,1>Part: Reverb Depth
+slider23:0<0,1,1{Off,On}>Part: Chorus (Upper/Lower)
+slider24:0<-24,24,1>Part: Key Shift (Semitones)
+slider25:0<0,1,1{Off,On}>Part: Sustain (Upper/Lower/Pedal)
+slider26:1<0,2,1{Short,Middle,Long}>Part: Sustain Length (Upper/Lower/Pedal)
+slider27:0<0,1,1{Off,On}>Part: Hold (Lower/Pedal)
+slider28:0<0,1,1{Mono,Poly}>Part: Mono/Poly (Pedal/Solo)
+slider29:0<0,1,1{Top Note,Last Note}>Part: Solo Note Priority
+slider30:0<0,1,1{MSB then LSB,LSB then MSB}>Part: Voice Bank Byte Order
+
+// ---------------------------------------------------------------- Actions
+slider31:0<0,3,1{Never,On Load,On Playback Start,On Load and Playback Start}>Auto Send All
+slider32:0<0,1,1{-,Send Now}>Send All
+
+in_pin:none
+out_pin:none
+
+@init
+ext_noinit = 1;
+
+last     = 0;     // last seen slider values [0..63]
+dirty    = 64;    // pending sends [0..63]
+drumpc   = 128;   // drum set -> program number
+drumlsb  = 144;   // drum set -> bank LSB
+ccnums   = 160;   // rotary switch input -> controller number
+partaddr = 176;   // target -> part address (middle byte)
+sectaddr = 192;   // target -> section address (middle byte), -1 = none
+tmsb     = 256;   // voice -> bank MSB
+tlsb     = 512;   // voice -> bank LSB
+tpc      = 768;   // voice -> program number
+sysbuf   = 1024;  // outgoing SysEx buffer
+inbuf    = 2048;  // pass-through buffer
+INBUF_SIZE = 65536;
+
+drumpc[0] = 0;  drumpc[1] = 8;  drumpc[2] = 16; drumpc[3] = 24; drumpc[4] = 25;
+drumpc[5] = 32; drumpc[6] = 40; drumpc[7] = 48; drumpc[8] = 56;
+drumpc[9] = 25; drumpc[10] = 40;
+i = 0; loop(16, drumlsb[i] = 0; i += 1);
+drumlsb[9] = 64; drumlsb[10] = 64;
+
+ccnums[0] = -1; ccnums[1] = 1;  ccnums[2] = 4;  ccnums[3] = 64;
+ccnums[4] = 67; ccnums[5] = 68; ccnums[6] = 80; ccnums[7] = 81;
+
+// Keyboard part addresses (Model ID 62H): 01 pp xx for parts, 01 ss xx for sections
+partaddr[1] = 0x01; partaddr[2] = 0x03; partaddr[3] = 0x11; partaddr[4] = 0x13;
+partaddr[5] = 0x21; partaddr[6] = 0x31; partaddr[7] = 0x41;
+sectaddr[0] = -1;   sectaddr[1] = 0x00; sectaddr[2] = 0x00; sectaddr[3] = 0x10;
+sectaddr[4] = 0x10; sectaddr[5] = 0x20; sectaddr[6] = 0x30; sectaddr[7] = -1;
+
+// AT-20R keyboard part voices (MIDI Implementation, p. 15), in panel order
+tmsb[0] = 0; tlsb[0] = 0; tpc[0] = 0;
+tmsb[1] = 0; tlsb[1] = 0; tpc[1] = 2;
+tmsb[2] = 0; tlsb[2] = 0; tpc[2] = 4;
+tmsb[3] = 0; tlsb[3] = 0; tpc[3] = 1;
+tmsb[4] = 0; tlsb[4] = 0; tpc[4] = 3;
+tmsb[5] = 0; tlsb[5] = 0; tpc[5] = 5;
+tmsb[6] = 0; tlsb[6] = 0; tpc[6] = 6;
+tmsb[7] = 0; tlsb[7] = 0; tpc[7] = 8;
+tmsb[8] = 0; tlsb[8] = 0; tpc[8] = 10;
+tmsb[9] = 0; tlsb[9] = 0; tpc[9] = 7;
+tmsb[10] = 0; tlsb[10] = 0; tpc[10] = 9;
+tmsb[11] = 0; tlsb[11] = 0; tpc[11] = 11;
+tmsb[12] = 0; tlsb[12] = 0; tpc[12] = 12;
+tmsb[13] = 0; tlsb[13] = 0; tpc[13] = 13;
+tmsb[14] = 0; tlsb[14] = 0; tpc[14] = 14;
+tmsb[15] = 0; tlsb[15] = 0; tpc[15] = 16;
+tmsb[16] = 0; tlsb[16] = 0; tpc[16] = 18;
+tmsb[17] = 0; tlsb[17] = 0; tpc[17] = 15;
+tmsb[18] = 0; tlsb[18] = 0; tpc[18] = 17;
+tmsb[19] = 0; tlsb[19] = 0; tpc[19] = 19;
+tmsb[20] = 0; tlsb[20] = 0; tpc[20] = 20;
+tmsb[21] = 0; tlsb[21] = 0; tpc[21] = 22;
+tmsb[22] = 0; tlsb[22] = 0; tpc[22] = 24;
+tmsb[23] = 0; tlsb[23] = 0; tpc[23] = 21;
+tmsb[24] = 0; tlsb[24] = 0; tpc[24] = 23;
+tmsb[25] = 0; tlsb[25] = 0; tpc[25] = 25;
+tmsb[26] = 0; tlsb[26] = 0; tpc[26] = 33;
+tmsb[27] = 2; tlsb[27] = 0; tpc[27] = 20;
+tmsb[28] = 0; tlsb[28] = 0; tpc[28] = 26;
+tmsb[29] = 0; tlsb[29] = 0; tpc[29] = 28;
+tmsb[30] = 0; tlsb[30] = 0; tpc[30] = 30;
+tmsb[31] = 0; tlsb[31] = 0; tpc[31] = 27;
+tmsb[32] = 0; tlsb[32] = 0; tpc[32] = 29;
+tmsb[33] = 0; tlsb[33] = 0; tpc[33] = 31;
+tmsb[34] = 0; tlsb[34] = 0; tpc[34] = 35;
+tmsb[35] = 0; tlsb[35] = 0; tpc[35] = 36;
+tmsb[36] = 0; tlsb[36] = 0; tpc[36] = 40;
+tmsb[37] = 0; tlsb[37] = 0; tpc[37] = 41;
+tmsb[38] = 0; tlsb[38] = 0; tpc[38] = 42;
+tmsb[39] = 0; tlsb[39] = 0; tpc[39] = 44;
+tmsb[40] = 0; tlsb[40] = 0; tpc[40] = 45;
+tmsb[41] = 0; tlsb[41] = 0; tpc[41] = 46;
+tmsb[42] = 0; tlsb[42] = 0; tpc[42] = 47;
+tmsb[43] = 0; tlsb[43] = 0; tpc[43] = 92;
+tmsb[44] = 0; tlsb[44] = 0; tpc[44] = 102;
+tmsb[45] = 0; tlsb[45] = 0; tpc[45] = 93;
+tmsb[46] = 0; tlsb[46] = 0; tpc[46] = 55;
+tmsb[47] = 1; tlsb[47] = 0; tpc[47] = 49;
+tmsb[48] = 0; tlsb[48] = 0; tpc[48] = 49;
+tmsb[49] = 2; tlsb[49] = 0; tpc[49] = 49;
+tmsb[50] = 3; tlsb[50] = 0; tpc[50] = 49;
+tmsb[51] = 4; tlsb[51] = 0; tpc[51] = 49;
+tmsb[52] = 5; tlsb[52] = 0; tpc[52] = 49;
+tmsb[53] = 6; tlsb[53] = 0; tpc[53] = 49;
+tmsb[54] = 0; tlsb[54] = 0; tpc[54] = 48;
+tmsb[55] = 2; tlsb[55] = 0; tpc[55] = 56;
+tmsb[56] = 0; tlsb[56] = 0; tpc[56] = 57;
+tmsb[57] = 0; tlsb[57] = 0; tpc[57] = 58;
+tmsb[58] = 0; tlsb[58] = 0; tpc[58] = 59;
+tmsb[59] = 0; tlsb[59] = 0; tpc[59] = 66;
+tmsb[60] = 0; tlsb[60] = 0; tpc[60] = 80;
+tmsb[61] = 0; tlsb[61] = 0; tpc[61] = 72;
+tmsb[62] = 0; tlsb[62] = 0; tpc[62] = 73;
+tmsb[63] = 0; tlsb[63] = 0; tpc[63] = 60;
+tmsb[64] = 0; tlsb[64] = 0; tpc[64] = 61;
+tmsb[65] = 0; tlsb[65] = 0; tpc[65] = 62;
+tmsb[66] = 0; tlsb[66] = 0; tpc[66] = 63;
+tmsb[67] = 0; tlsb[67] = 0; tpc[67] = 86;
+tmsb[68] = 0; tlsb[68] = 0; tpc[68] = 71;
+tmsb[69] = 0; tlsb[69] = 0; tpc[69] = 67;
+tmsb[70] = 0; tlsb[70] = 0; tpc[70] = 90;
+tmsb[71] = 0; tlsb[71] = 0; tpc[71] = 68;
+tmsb[72] = 0; tlsb[72] = 0; tpc[72] = 82;
+tmsb[73] = 0; tlsb[73] = 0; tpc[73] = 81;
+tmsb[74] = 0; tlsb[74] = 0; tpc[74] = 69;
+tmsb[75] = 0; tlsb[75] = 0; tpc[75] = 83;
+tmsb[76] = 0; tlsb[76] = 0; tpc[76] = 84;
+tmsb[77] = 0; tlsb[77] = 0; tpc[77] = 91;
+tmsb[78] = 0; tlsb[78] = 0; tpc[78] = 64;
+tmsb[79] = 0; tlsb[79] = 0; tpc[79] = 88;
+tmsb[80] = 0; tlsb[80] = 0; tpc[80] = 65;
+tmsb[81] = 0; tlsb[81] = 0; tpc[81] = 89;
+tmsb[82] = 0; tlsb[82] = 0; tpc[82] = 94;
+tmsb[83] = 0; tlsb[83] = 0; tpc[83] = 95;
+tmsb[84] = 0; tlsb[84] = 0; tpc[84] = 104;
+tmsb[85] = 0; tlsb[85] = 0; tpc[85] = 103;
+tmsb[86] = 0; tlsb[86] = 0; tpc[86] = 105;
+tmsb[87] = 0; tlsb[87] = 0; tpc[87] = 96;
+tmsb[88] = 0; tlsb[88] = 0; tpc[88] = 97;
+tmsb[89] = 0; tlsb[89] = 0; tpc[89] = 98;
+tmsb[90] = 0; tlsb[90] = 0; tpc[90] = 99;
+tmsb[91] = 0; tlsb[91] = 0; tpc[91] = 100;
+tmsb[92] = 0; tlsb[92] = 0; tpc[92] = 106;
+tmsb[93] = 0; tlsb[93] = 0; tpc[93] = 101;
+tmsb[94] = 0; tlsb[94] = 0; tpc[94] = 107;
+tmsb[95] = 0; tlsb[95] = 0; tpc[95] = 109;
+tmsb[96] = 0; tlsb[96] = 0; tpc[96] = 110;
+tmsb[97] = 0; tlsb[97] = 0; tpc[97] = 114;
+tmsb[98] = 0; tlsb[98] = 0; tpc[98] = 115;
+tmsb[99] = 0; tlsb[99] = 0; tpc[99] = 116;
+tmsb[100] = 0; tlsb[100] = 0; tpc[100] = 117;
+tmsb[101] = 0; tlsb[101] = 0; tpc[101] = 125;
+tmsb[102] = 0; tlsb[102] = 0; tpc[102] = 120;
+tmsb[103] = 0; tlsb[103] = 0; tpc[103] = 118;
+tmsb[104] = 0; tlsb[104] = 0; tpc[104] = 119;
+tmsb[105] = 0; tlsb[105] = 0; tpc[105] = 122;
+tmsb[106] = 0; tlsb[106] = 0; tpc[106] = 123;
+tmsb[107] = 1; tlsb[107] = 0; tpc[107] = 124;
+
+LAST_PARAM = 30;
+FIRST_PART_PARAM = 18;
+
+i = 0;
+loop(64, last[i] = -1000000; dirty[i] = 0; i += 1);
+
+first_slider = 1;
+sx_wait = 0;      // samples until the next SysEx may be sent
+sent_sx = 0;
+was_playing = 0;
+sw_state = 0;     // last on/off state of the rotary switch input
+
+function clamp(v, lo, hi) ( v < lo ? lo : v > hi ? hi : v; );
+
+function mark_all() local(k) (
+  k = 1;
+  loop(LAST_PARAM, k != 3 && k != 4 ? dirty[k] = 1; k += 1);
+);
+
+function mark_part() local(k) (
+  k = FIRST_PART_PARAM;
+  loop(LAST_PARAM - FIRST_PART_PARAM + 1, dirty[k] = 1; k += 1);
+);
+
+// Roland DT1 to the keyboard parts (Model ID 62H): n data bytes from sysbuf[8..]
+function kb_dtn(a1, a2, a3, n) local(sum, k) (
+  sysbuf[0] = 0xF0; sysbuf[1] = 0x41; sysbuf[2] = 0x10; sysbuf[3] = 0x62; sysbuf[4] = 0x12;
+  sysbuf[5] = a1;   sysbuf[6] = a2;   sysbuf[7] = a3;
+  sum = a1 + a2 + a3;
+  k = 0; loop(n, sum += sysbuf[8 + k]; k += 1);
+  sysbuf[8 + n] = (128 - sum % 128) % 128;
+  sysbuf[9 + n] = 0xF7;
+  midisend_buf(0, sysbuf, 10 + n);
+  sent_sx = 1;
+);
+
+function kb_dt1(a1, a2, a3, d) ( sysbuf[8] = clamp(d|0, 0, 127); kb_dtn(a1, a2, a3, 1); );
+
+// "Don't Send / Off / On" sliders: send value - 1
+function send_switch(addr, v) ( v ? kb_dt1(0x00, 0x00, addr, v - 1); );
+
+function send_voice() local(t, p, msb, lsb) (
+  t = slider17 | 0;
+  p = partaddr[t];
+  t == 7 ? (
+    sysbuf[8] = drumpc[slider20 | 0]; msb = 0; lsb = drumlsb[slider20 | 0];
+  ) : (
+    sysbuf[8] = tpc[slider19 | 0]; msb = tmsb[slider19 | 0]; lsb = tlsb[slider19 | 0];
+  );
+  slider30 ? ( sysbuf[9] = lsb; sysbuf[10] = msb; ) : ( sysbuf[9] = msb; sysbuf[10] = lsb; );
+  kb_dtn(0x01, p, 0x01, 3);
+);
+
+function send_param(i) local(t, p, s) (
+  t = slider17 | 0;
+  p = partaddr[t];
+  s = sectaddr[t];
+  i == 1  ? send_switch(0x02, slider1) :
+  i == 2  ? send_switch(0x03, slider2) :
+  (i == 5 || i == 6) ? (
+    // Reverb level (00 00 01) can't be a start address: send type and level together
+    slider5 ? ( sysbuf[8] = slider5 - 1; sysbuf[9] = slider6 | 0; kb_dtn(0x00, 0x00, 0x00, 2); );
+    dirty[5] = 0; dirty[6] = 0;
+  ) :
+  i == 7  ? send_switch(0x20, slider7) :
+  i == 8  ? send_switch(0x21, slider8) :
+  i == 9  ? send_switch(0x22, slider9) :
+  i == 10 ? ( slider10 ? ( p = 11; loop(6, dirty[p] = 1; p += 1); ); ) :
+  (i >= 11 && i <= 16) ? ( slider10 ? kb_dt1(0x00, 0x00, 0x23 + i - 11, slider(i)); ) :
+  t == 0 ? 0 :
+  i == 18 ? kb_dt1(0x01, p, 0x00, slider18) :
+  i == 19 ? ( t <= 6 ? send_voice(); ) :
+  i == 20 ? ( t == 7 ? send_voice(); ) :
+  i == 21 ? kb_dt1(0x01, p, 0x04, slider21) :
+  i == 22 ? kb_dt1(0x01, p, 0x05, slider22) :
+  i == 23 ? ( t <= 4 ? kb_dt1(0x01, p, 0x06, slider23); ) :
+  i == 24 ? ( t <= 6 ? kb_dt1(0x01, p, 0x07, 64 + slider24); ) :
+  i == 25 ? ( t <= 5 ? kb_dt1(0x01, s, 0x03, slider25); ) :
+  i == 26 ? ( t <= 5 ? kb_dt1(0x01, s, 0x04, slider26); ) :
+  i == 27 ? ( (t == 3 || t == 4 || t == 5) ? kb_dt1(0x01, s, 0x00, slider27); ) :
+  i == 28 ? ( (t == 5 || t == 6) ? kb_dt1(0x01, s, 0x01, slider28); ) :
+  i == 29 ? ( t == 6 ? kb_dt1(0x01, s, 0x02, slider29); ) :
+  0;
+);
+
+@slider
+first_slider ? (
+  slider32 = 0;   // ignore a trigger state saved with the project
+  i = 1;
+  loop(LAST_PARAM, last[i] = slider(i); i += 1);
+  (slider31 & 1) ? mark_all();
+  first_slider = 0;
+) : (
+  slider32 ? ( slider32 = 0; sliderchange(slider32); mark_all(); );
+
+  slider17 != last[17] ? ( last[17] = slider17; mark_part(); );
+
+  i = 1;
+  loop(LAST_PARAM,
+    i != 3 && i != 4 && slider(i) != last[i] ? ( last[i] = slider(i); dirty[i] = 1; );
+    i += 1;
+  );
+  // A new byte order resends the voice
+  dirty[30] ? ( dirty[19] = 1; dirty[20] = 1; dirty[30] = 0; );
+);
+
+@block
+// Pass MIDI through, except the controller that switches the rotary speed
+swcc = ccnums[slider3 | 0];
+while ((len = midirecv_buf(ofs, inbuf, INBUF_SIZE)) > 0) (
+  swcc >= 0 && len == 3 && (inbuf[0] & 0xF0) == 0xB0 && inbuf[1] == swcc ? (
+    on = inbuf[2] >= 64;
+    slider4 == 0 ? (
+      // Toggle on each press
+      on && !sw_state ? ( slider2 = slider2 == 1 ? 2 : 1; sliderchange(slider2); last[2] = slider2; dirty[2] = 1; );
+    ) : (
+      // Fast while held
+      on != sw_state ? ( slider2 = on ? 2 : 1; sliderchange(slider2); last[2] = slider2; dirty[2] = 1; );
+    );
+    sw_state = on;
+  ) : (
+    midisend_buf(ofs, inbuf, len);
+  );
+);
+
+playing = play_state & 1;
+(slider31 & 2) && playing && !was_playing ? mark_all();
+was_playing = playing;
+
+sx_wait > 0 ? sx_wait -= samplesblock;
+
+// Everything here is SysEx: Roland asks for at least 40 ms between messages,
+// so send the lowest-numbered pending setting (the rotary comes first).
+i = 1;
+while (i <= LAST_PARAM && sx_wait <= 0) (
+  dirty[i] ? (
+    sent_sx = 0;
+    send_param(i);
+    dirty[i] = 0;
+    sent_sx ? sx_wait = srate * 0.045;
+  );
+  i += 1;
+);
